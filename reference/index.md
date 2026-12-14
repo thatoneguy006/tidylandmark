@@ -15,6 +15,8 @@
   : Inspect how derived covariates were made
 - [`landmark_data()`](https://thatoneguy006.github.io/tidylandmark/reference/landmark_data.md)
   : Construct landmark risk sets
+- [`landmark_incidence()`](https://thatoneguy006.github.io/tidylandmark/reference/landmark_incidence.md)
+  : Estimate survival and cumulative incidence at landmarks
 - [`pbcseq_baseline`](https://thatoneguy006.github.io/tidylandmark/reference/pbcseq_baseline.md)
   : Mayo Clinic Primary Biliary Cirrhosis Baseline and Status Data for
   Randomized Patients

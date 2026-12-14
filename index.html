@@ -251,7 +251,7 @@
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; ℹ Standard errors treat LME-derived covariates as known, so they understate</span></span>
 <span><span class="co">#&gt;   uncertainty.</span></span>
-<span><span class="co">#&gt;   Bootstrap intervals that account for this are planned for a future release.</span></span>
+<span><span class="co">#&gt;   Use `bootstrap_landmark()` for intervals that account for this.</span></span>
 <span><span class="co">#&gt; This message is displayed once per session.</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 7</span></span>
 <span><span class="co">#&gt;   .landmark term     estimate conf.low conf.high origin   n_event</span></span>
@@ -284,6 +284,25 @@
 <span><span class="co">#&gt; 4       365 edema      12.4   0.514       297.   ok         </span></span>
 <span><span class="co">#&gt; 5       730 age         1.06  0.995         1.12 ok         </span></span>
 <span><span class="co">#&gt; 6       730 log_bili    3.67  2.08          6.48 ok</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="estimate-landmark-survival-and-cumulative-incidence">Estimate Landmark Survival and Cumulative Incidence<a class="anchor" aria-label="anchor" href="#estimate-landmark-survival-and-cumulative-incidence"></a>
+</h3>
+<p><code><a href="reference/landmark_incidence.html">landmark_incidence()</a></code> estimates a curve for each landmark risk set. With <code>cause = 2</code>, it uses the Aalen–Johansen estimator for death, with transplant treated as a competing event. The example below shows the estimated probability of death within 180 days after each landmark, with point-wise 95% confidence intervals.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lm_dat</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/landmark_incidence.html">landmark_incidence</a></span><span class="op">(</span>cause <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">time</span> <span class="op">==</span> <span class="va">horizon</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">.landmark</span>, <span class="va">time</span>, <span class="va">estimate</span>, <span class="va">conf.low</span>, <span class="va">conf.high</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 5</span></span>
+<span><span class="co">#&gt;   .landmark  time estimate conf.low conf.high</span></span>
+<span><span class="co">#&gt;       &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1       365   180   0.0138 0.000370    0.0272</span></span>
+<span><span class="co">#&gt; 2       730   180   0.0504 0.0247      0.0761</span></span>
+<span><span class="co">#&gt; 3      1095   180   0.0327 0.0104      0.0549</span></span>
+<span><span class="co">#&gt; 4      1460   180   0.0223 0.00298     0.0417</span></span>
+<span><span class="co">#&gt; 5      1825   180   0.0249 0.00334     0.0464</span></span></code></pre></div>
+<p>For a single-event outcome, omit <code>cause</code> to estimate Kaplan–Meier survival.</p>
 </div>
 </div>
 </div>
